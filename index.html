@@ -883,7 +883,7 @@
     <div class="product-grid">
 
       <!-- ITEM: CROCHET BEANIE -->
-      <div class="product-card" onclick="openFromCard(this, 'Unisex Beanie', 800, 'A cozy handmade crochet beanie that keeps you warm and adds a cute touch to any winter outfit.', '', 'none')">
+      <div class="product-card" onclick="openFromCard(this, 'Unisex Beanie', 800, 'A cozy handmade crochet beanie that keeps you warm and adds a cute touch to any winter outfit.', '', 'winter')">
         <div class="product-image-container fit-contain" data-imgs="beanie.jpg" data-i="0">
           <img class="bg" src="beanie.jpg" alt="" aria-hidden="true">
           <img class="main" src="beanie.jpg" alt="Unisex Beanie">
@@ -891,12 +891,12 @@
         <div class="product-info">
           <h3>Unisex Beanie</h3>
           <p class="product-price-badge">800 دج</p>
-          <button class="btn-action">أضف إلى السلة</button>
+          <button class="btn-action">اختر اللون واطلب</button>
         </div>
       </div>
 
       <!-- ITEM: FINGERLESS GLOVES -->
-      <div class="product-card" onclick="openFromCard(this, 'Fingerless Gloves', 650, 'Soft handmade crochet fingerless gloves that keep your hands warm while leaving your fingers free to type, scroll or write.', '', 'none')">
+      <div class="product-card" onclick="openFromCard(this, 'Fingerless Gloves', 650, 'Soft handmade crochet fingerless gloves that keep your hands warm while leaving your fingers free to type, scroll or write.', '', 'winter')">
         <div class="product-image-container fit-contain" data-imgs="fingerless-gloves.jpg" data-i="0">
           <img class="bg" src="fingerless-gloves.jpg" alt="" aria-hidden="true">
           <img class="main" src="fingerless-gloves.jpg" alt="Fingerless Gloves">
@@ -904,7 +904,7 @@
         <div class="product-info">
           <h3>Fingerless Gloves</h3>
           <p class="product-price-badge">650 دج</p>
-          <button class="btn-action">أضف إلى السلة</button>
+          <button class="btn-action">اختر اللون واطلب</button>
         </div>
       </div>
 
@@ -1383,7 +1383,7 @@
       "خزامى": "#CCA9DD", "Pink": "#FFB7C5", "وردي": "#FFB7C5", "Hot Pink": "#FF5288", "أزرق مخضر": "#008080",
       "أخضر": "#2E7D32", "كحلي": "#1A237E", "White": "#FFFFFF", "أبيض": "#FFFFFF",
       "Orange": "#FF8C00", "Watermelon": "#E63946", "Dragon Fruit": "#FF477E", "Apple": "#FFB703",
-      "Purple": "#B79CE0", "Blue & White (Ravenclaw)": "#1A237E", "Yellow & Black (Hufflepuff)": "#F2B705", "Green & White (Slytherin)": "#1F6B3A", "Burgundy & Gold (Gryffindor)": "#7A1F2B", "Pink": "#FFB7C5", "White": "#FFFFFF", "Blue": "#1E88C9", "أزرق": "#1E88C9", "Light Blue": "#9CC3F0", "Olive Green": "#556B2F"
+      "Purple": "#B79CE0", "Grey": "#B8B8CC", "Black": "#222222", "Brick Red": "#A82A20", "Blue & White (Ravenclaw)": "#1A237E", "Yellow & Black (Hufflepuff)": "#F2B705", "Green & White (Slytherin)": "#1F6B3A", "Burgundy & Gold (Gryffindor)": "#7A1F2B", "Pink": "#FFB7C5", "White": "#FFFFFF", "Blue": "#1E88C9", "أزرق": "#1E88C9", "Light Blue": "#9CC3F0", "Olive Green": "#556B2F"
     };
 
     function updateDropdownPreview() {
@@ -1441,6 +1441,12 @@
         colorSection.style.display = "block";
         labelText.innerText = "💜 اختر لون اللافندر:";
         ["Purple","Hot Pink"].forEach(c => dropdownMenu.innerHTML += `<option value="${c}">${c}</option>`);
+        dropdownMenu.selectedIndex = 0;
+        updateDropdownPreview();
+      } else if (selectionType === 'winter') {
+        colorSection.style.display = "block";
+        labelText.innerText = "🎨 اختر اللون:";
+        ["Grey","White","Black","Brick Red"].forEach(c => dropdownMenu.innerHTML += `<option value="${c}">${c}</option>`);
         dropdownMenu.selectedIndex = 0;
         updateDropdownPreview();
       } else if (selectionType === 'scarf') {
